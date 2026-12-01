@@ -23,10 +23,20 @@ const RECENT_EVENT_COUNT = 3;
 
 const events: EventItem[] = [
   {
-    // TODO: fill in the real date and description, and add image + alt once the photo is in /public
-    title: "Brawl Stars Event",
-    date: "Date coming soon",
-    description: "Details coming soon.",
+    title: "Period Action Day 2026",
+    date: "October 10, 2026",
+    image: "/PeriodActionDay2026.jpg",
+    alt: "Volunteers packing period packs at the PERIOD. Ontario booth in a park for Period Action Day 2026",
+    description:
+      "For PAD 2026, Our team set up a booth in the park to assemble period packs and talk with community members about menstrual equity.",
+  },
+  {
+    title: "Brawl Stars Tournament",
+    date: "September 13, 2026",
+    image: "/BrawlStars9.13.jpg",
+    alt: "Victory screens from two matches in the PERIOD. Ontario Brawl Stars tournament",
+    description:
+      "Teams went head-to-head in our Brawl Stars fundraiser tournament. Players paid $5 to enter, and the money raised went toward buying period products for people in need.",
   },
   {
     title: "Angus Glen Packing Party",
@@ -37,7 +47,7 @@ const events: EventItem[] = [
       "Volunteers and the PERIOD. Ontario team came together to prepare period packs that were donated to local organizations, raising awareness of period poverty along the way.",
   },
   {
-    title: "Period Action Day",
+    title: "Period Action Day 2025",
     date: "October 10, 2025",
     image: "/PackingParty10.10.jpg",
     alt: "Volunteers at the packing party in October 2025",
