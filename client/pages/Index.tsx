@@ -124,7 +124,7 @@ const pillars = [
     name: "Education",
     icon: BookOpen,
     description:
-      "We create workshops, presentations, and our PERIOD talk modules to make menstrual health knowledge accurate, inclusive, and accessible, starting as early as elementary school.",
+      "We create workshops, presentations, and our PERIOD. talk modules to make menstrual health knowledge accurate, inclusive, and accessible, starting as early as elementary school.",
   },
   {
     name: "Advocacy",
@@ -220,7 +220,7 @@ function OutlinedWord({
 
 const contactReasons = [
   "Volunteer at a packing party",
-  "Book a PERIOD talk for your school or group",
+  "Book a PERIOD. talk for your school or group",
   "Partner with us or sponsor an event",
   "Donate period products",
 ];
@@ -423,7 +423,7 @@ export default function Index() {
               Ending period poverty and stigma in Ontario
               <span className="text-[#EF4036]">.</span>
             </h2>
-            <p className="mt-6 text-black/75 text-lg md:text-xl leading-relaxed">
+            <p className="mt-6 font-inter text-black/75 text-lg md:text-xl leading-relaxed">
               PERIOD. Ontario works to end period poverty and stigma through
               service, education, and advocacy, so that everyone has access to
               the period products and knowledge they need. We aim to create an
@@ -461,21 +461,17 @@ export default function Index() {
         </div>
 
         <div className="w-full bg-black text-white">
-          <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-14 md:py-20">
-            <Eyebrow className="text-[#F8755B]">What we stand for</Eyebrow>
-            <h3 className="text-3xl md:text-4xl font-bold uppercase mb-10">
-              Our Values
+          <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-10 md:py-14">
+            <h3 className="text-3xl md:text-4xl font-bold mb-10 text-center">
+              OUR VALUES
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {values.map((value) => (
-                <div
-                  key={value.name}
-                  className="border-t-2 border-[#EF4036] pt-5"
-                >
-                  <h4 className="text-xl font-bold uppercase mb-2">
+                <div key={value.name}>
+                  <h4 className="text-xl font-bold uppercase text-[#F8755B] mb-2">
                     {value.name}
                   </h4>
-                  <p className="font-inter text-white/70 leading-relaxed">
+                  <p className="font-inter text-white/75 leading-relaxed">
                     {value.description}
                   </p>
                 </div>
@@ -626,7 +622,7 @@ export default function Index() {
             <Eyebrow className="text-white/80">Calendar</Eyebrow>
             <h2 className={`${sectionHeadingClass} mb-6`}>Upcoming Events</h2>
             <p className="font-inter text-lg text-white/90 leading-relaxed max-w-xl">
-              We host packing parties and PERIOD talks throughout the year. New
+              We host packing parties and PERIOD. talks throughout the year. New
               events are announced soon. Reach out to volunteer, bring a packing
               party to your school, or be the first to hear about our next
               event.
@@ -673,7 +669,7 @@ export default function Index() {
               Sign up for The Periodical
             </h2>
             <p className="font-inter text-lg text-white/75 leading-relaxed max-w-2xl">
-              Get updates on upcoming packing parties, PERIOD talks, advocacy
+              Get updates on upcoming packing parties, PERIOD. talks, advocacy
               work, volunteer opportunities, and ways to support menstrual
               equity across Ontario.
             </p>
@@ -734,7 +730,6 @@ export default function Index() {
       <section id="team" className="bg-white py-16 md:py-24 scroll-mt-20">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10">
           <div className="text-center mb-10 md:mb-12">
-            <Eyebrow>The people behind the packs</Eyebrow>
             <h2 className={sectionHeadingClass}>Our Team</h2>
           </div>
 
@@ -778,56 +773,44 @@ export default function Index() {
                 members={officers.flatMap((group) => group.members)}
               />
             </div>
-
-            <a
-              href="#contact"
-              className="mx-auto flex w-fit bg-black text-white font-inter font-medium px-8 py-3 rounded-lg hover:bg-[#EF4036] transition-colors"
-            >
-              Get in touch →
-            </a>
           </div>
         </div>
       </section>
 
       {/* ── Donate ── */}
       <section id="donate" className="w-full bg-[#F5F5F5] scroll-mt-20">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-16 items-end mb-10 md:mb-12">
-            <div>
-              <Eyebrow>Support us</Eyebrow>
-              <h2 className={sectionHeadingClass}>Donate</h2>
-            </div>
-            <p className="font-inter text-black/70 text-base md:text-lg leading-relaxed">
-              Every period pack we donate starts with someone like you. Your
-              support puts essential products in the hands of people who need
-              them.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-8">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-10 md:py-14">
+          <h2 className="text-3xl md:text-5xl font-bold uppercase mb-4 text-center">
+            Donate
+          </h2>
+          <p className="font-inter text-black/70 text-base md:text-lg text-center max-w-3xl mx-auto mb-10 leading-relaxed">
+            Every period pack we donate starts with someone like you. Your
+            support puts essential products in the hands of people who need
+            them.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
             {donationWays.map((way) => (
               <div
                 key={way.title}
-                className="rounded-2xl bg-white shadow ring-1 ring-black/5 p-6 lg:p-8"
+                className="rounded-lg border-t-4 border-[#EF4036] bg-white shadow p-6 md:p-8"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EF4036]/10 text-[#EF4036]">
-                  <way.icon aria-hidden="true" className="h-6 w-6" />
-                </span>
-                <h3 className="mt-5 text-xl md:text-2xl font-bold uppercase">
+                <h3 className="text-xl md:text-2xl font-bold uppercase mb-3">
                   {way.title}
                 </h3>
-                <p className="mt-2 font-inter text-black/70 leading-relaxed">
+                <p className="font-inter text-black/70 leading-relaxed">
                   {way.description}
                 </p>
               </div>
             ))}
           </div>
-          <Link
-            to="/#contact"
-            className="mt-10 inline-flex items-center gap-2 bg-black text-white font-inter font-semibold px-7 py-3.5 rounded-lg hover:bg-[#EF4036] transition-colors"
-          >
-            GET IN TOUCH
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
+          <div className="text-center mt-10">
+            <a
+              href="#contact"
+              className="inline-block bg-black text-white font-inter font-medium px-8 py-3 rounded-lg hover:bg-[#EF4036] transition-colors"
+            >
+              GET IN TOUCH
+            </a>
+          </div>
         </div>
       </section>
 
@@ -835,10 +818,9 @@ export default function Index() {
       <section id="contact" className="w-full bg-white scroll-mt-20">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-20">
           <div>
-            <Eyebrow>Get in touch</Eyebrow>
             <h2 className={sectionHeadingClass}>Contact Us</h2>
             <p className="mt-5 font-inter text-black/70 text-base md:text-lg leading-relaxed">
-              Want to volunteer, partner with us, book a PERIOD talk, or donate
+              Want to volunteer, partner with us, book a PERIOD. talk, or donate
               products? We'd love to hear from you.
             </p>
             <ul className="mt-8 space-y-3">

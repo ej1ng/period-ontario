@@ -10,7 +10,7 @@ const pillars = [
   {
     name: "Education",
     description:
-      "We create workshops, presentations, and our PERIOD talk modules to make menstrual health knowledge accurate, inclusive, and accessible, starting as early as elementary school.",
+      "We create workshops, presentations, and our PERIOD. talk modules to make menstrual health knowledge accurate, inclusive, and accessible, starting as early as elementary school.",
   },
   {
     name: "Advocacy",
@@ -119,7 +119,7 @@ export default function Mission() {
       <section className="max-w-4xl mx-auto px-6 md:px-10 py-14 md:py-20 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">GET INVOLVED</h2>
         <p className="font-inter text-black/70 text-base md:text-lg mb-8">
-          Volunteer at a packing party, bring a PERIOD talk to your school, or
+          Volunteer at a packing party, bring a PERIOD. talk to your school, or
           support our work with a donation.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

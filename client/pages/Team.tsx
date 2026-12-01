@@ -6,7 +6,7 @@ const departments = [
   {
     name: "Finance",
     description:
-      "The finance department at PERIOD manages and acquires the organization's financial resources. This includes reaching out to potential sponsors, applying for grants, and organizing corporate and personal donations. Beyond securing funds, the department also assists the rest of the team in logistics and planning out events and initiatives, including annual packing parties!",
+      "The finance department at PERIOD. manages and acquires the organization's financial resources. This includes reaching out to potential sponsors, applying for grants, and organizing corporate and personal donations. Beyond securing funds, the department also assists the rest of the team in logistics and planning out events and initiatives, including annual packing parties!",
   },
   {
     name: "Advocacy",
