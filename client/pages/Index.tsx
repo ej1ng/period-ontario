@@ -1,6 +1,11 @@
 import { FormEvent, useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { ContactRequest, ContactResponse } from "@shared/api";
+import { ChevronDown, Instagram } from "lucide-react";
+import {
+  ContactRequest,
+  ContactResponse,
+  NewsletterRequest,
+  NewsletterResponse,
+} from "@shared/api";
 import TeamCarousel from "../components/TeamCarousel";
 import TeamMemberCard from "../components/TeamMemberCard";
 import {
@@ -215,16 +220,13 @@ export default function Index() {
     setNewsletterStatus("sending");
 
     try {
-      const res = await fetch("/api/contact", {
+      const body: NewsletterRequest = { email: newsletterEmail };
+      const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: "The Periodical Signup",
-          email: newsletterEmail,
-          message: "Please add me to The Periodical newsletter.",
-        }),
+        body: JSON.stringify(body),
       });
-      const data = (await res.json()) as ContactResponse;
+      const data = (await res.json()) as NewsletterResponse;
 
       if (res.ok && data.success) {
         setNewsletterEmail("");
@@ -421,14 +423,18 @@ export default function Index() {
                 {newsletterStatus === "sending" ? "SIGNING UP..." : "SIGN UP"}
               </button>
             </div>
-            <div aria-live="polite" className="mt-4">
+            {/* Height is reserved up front so the white box doesn't resize when a message appears */}
+            <div
+              aria-live="polite"
+              className="mt-3 min-h-10 sm:min-h-5 font-inter text-sm leading-5"
+            >
               {newsletterStatus === "success" && (
-                <p className="font-inter text-sm rounded-lg bg-green-50 text-green-800 px-4 py-3">
+                <p className="text-green-700">
                   Thanks for signing up for The Periodical!
                 </p>
               )}
               {newsletterStatus === "error" && (
-                <p className="font-inter text-sm rounded-lg bg-red-50 text-red-800 px-4 py-3">
+                <p className="text-red-700">
                   We couldn't submit your signup. Please try again later.
                 </p>
               )}
@@ -730,10 +736,21 @@ export default function Index() {
           <h2 className="text-3xl md:text-5xl font-bold uppercase mb-4 text-center">
             Contact Us
           </h2>
-          <p className="font-inter text-black/70 text-base md:text-lg text-center mb-10 leading-relaxed">
+          <p className="font-inter text-black/70 text-base md:text-lg text-center mb-6 leading-relaxed">
             Want to volunteer, partner with us, book a PERIOD talk, or donate
             products? We'd love to hear from you.
           </p>
+          <div className="flex justify-center mb-10">
+            <a
+              href="https://www.instagram.com/period.ontario/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-inter font-medium text-[#EF4036] hover:text-black transition-colors"
+            >
+              <Instagram aria-hidden="true" className="h-5 w-5" />
+              @period.ontario on Instagram
+            </a>
+          </div>
 
           <form onSubmit={handleContactSubmit} className="flex flex-col gap-6">
             <div>
