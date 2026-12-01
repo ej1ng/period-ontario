@@ -9,7 +9,25 @@ import {
   officers,
 } from "../data/team";
 
-const recentEvents = [
+type EventItem = {
+  title: string;
+  date: string;
+  // Path to a photo in /public. Leave out to show a "photo coming soon" placeholder.
+  image?: string;
+  alt?: string;
+  description: string;
+};
+
+// Newest first. The first RECENT_EVENT_COUNT show as "Recent Events"; the rest go to the archive.
+const RECENT_EVENT_COUNT = 3;
+
+const events: EventItem[] = [
+  {
+    // TODO: fill in the real date and description, and add image + alt once the photo is in /public
+    title: "Brawl Stars Event",
+    date: "Date coming soon",
+    description: "Details coming soon.",
+  },
   {
     title: "Angus Glen Packing Party",
     date: "November 29, 2025",
@@ -35,6 +53,36 @@ const recentEvents = [
       "Volunteers of all ages joined us to pack essential menstrual products and start conversations about period poverty and access.",
   },
 ];
+
+const recentEvents = events.slice(0, RECENT_EVENT_COUNT);
+const archivedEvents = events.slice(RECENT_EVENT_COUNT);
+
+function EventPhoto({
+  event,
+  className,
+}: {
+  event: EventItem;
+  className: string;
+}) {
+  if (!event.image) {
+    return (
+      <div
+        className={`${className} flex items-center justify-center rounded-lg border-2 border-dashed border-black/20 bg-[#F5F5F5] font-inter text-sm text-black/50`}
+      >
+        Photo coming soon
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={event.image}
+      alt={event.alt ?? event.title}
+      loading="lazy"
+      className={`${className} object-cover rounded-lg`}
+    />
+  );
+}
 
 const googleCalendarEmbedUrl = "https://calendar.google.com/calendar/embed?src=f0366f7864ecec16fbc0cd1c41df7d82320675416c8627ea75991501db424af9%40group.calendar.google.com&ctz=America%2FToronto";
 
@@ -447,18 +495,16 @@ export default function Index() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {recentEvents.map((event) => (
               <article
-                key={event.image}
+                key={`${event.title}-${event.date}`}
                 className="bg-white rounded-lg shadow p-6 flex flex-col"
               >
                 <h3 className="text-xl font-semibold">{event.title}</h3>
                 <p className="font-inter text-sm text-[#EF4036] font-medium mt-1">
                   {event.date}
                 </p>
-                <img
-                  src={event.image}
-                  alt={event.alt}
-                  loading="lazy"
-                  className="w-full h-56 md:h-64 lg:h-72 object-cover rounded-lg mt-4"
+                <EventPhoto
+                  event={event}
+                  className="w-full h-56 md:h-64 lg:h-72 mt-4"
                 />
                 <p className="mt-4 font-inter text-black/70 leading-relaxed">
                   {event.description}
@@ -466,6 +512,36 @@ export default function Index() {
               </article>
             ))}
           </div>
+
+          {archivedEvents.length > 0 && (
+            <div className="mt-12 md:mt-16">
+              <h3 className="text-2xl md:text-3xl font-bold uppercase mb-6">
+                Event Archive
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {archivedEvents.map((event) => (
+                  <article
+                    key={`${event.title}-${event.date}`}
+                    className="bg-[#F5F5F5] rounded-lg p-4 flex flex-col sm:flex-row gap-4"
+                  >
+                    <EventPhoto
+                      event={event}
+                      className="w-full sm:w-40 h-40 sm:h-28 shrink-0"
+                    />
+                    <div>
+                      <h4 className="text-lg font-semibold">{event.title}</h4>
+                      <p className="font-inter text-sm text-[#EF4036] font-medium mt-1">
+                        {event.date}
+                      </p>
+                      <p className="mt-2 font-inter text-sm text-black/70 leading-relaxed">
+                        {event.description}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
