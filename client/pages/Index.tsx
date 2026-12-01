@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { ContactRequest, ContactResponse } from "@shared/api";
 import TeamCarousel from "../components/TeamCarousel";
 import TeamMemberCard from "../components/TeamMemberCard";
@@ -203,6 +204,7 @@ export default function Index() {
     message: "",
   });
   const [contactStatus, setContactStatus] = useState<Status>({ type: "idle" });
+  const [archiveOpen, setArchiveOpen] = useState(false);
 
   const updateContact = (field: keyof ContactRequest) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -524,31 +526,62 @@ export default function Index() {
           </div>
 
           {archivedEvents.length > 0 && (
-            <div className="mt-12 md:mt-16">
-              <h3 className="text-2xl md:text-3xl font-bold uppercase mb-6">
-                Event Archive
+            <div className="mt-12 md:mt-16 border-t border-black/10">
+              <h3>
+                <button
+                  type="button"
+                  onClick={() => setArchiveOpen((open) => !open)}
+                  aria-expanded={archiveOpen}
+                  aria-controls="events-archive"
+                  className="w-full flex items-center justify-between gap-4 py-5 text-left text-2xl md:text-3xl font-bold uppercase hover:text-[#EF4036] transition-colors"
+                >
+                  <span>Events Archive</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-7 w-7 shrink-0 transition-transform duration-500 ease-in-out motion-reduce:transition-none ${archiveOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
               </h3>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {archivedEvents.map((event) => (
-                  <article
-                    key={`${event.title}-${event.date}`}
-                    className="bg-[#F5F5F5] rounded-lg p-4 flex flex-col sm:flex-row gap-4"
-                  >
-                    <EventPhoto
-                      event={event}
-                      className="w-full sm:w-40 h-40 sm:h-28 shrink-0"
-                    />
-                    <div>
-                      <h4 className="text-lg font-semibold">{event.title}</h4>
-                      <p className="font-inter text-sm text-[#EF4036] font-medium mt-1">
-                        {event.date}
-                      </p>
-                      <p className="mt-2 font-inter text-sm text-black/70 leading-relaxed">
-                        {event.description}
-                      </p>
-                    </div>
-                  </article>
-                ))}
+              {/* Opening: the space opens first (grid row 0fr to 1fr), then the cards fade in
+                  one after another with a small downward drift. Closing: the cards fade out,
+                  then the space closes. The cards are never visible while clipped. */}
+              <div
+                id="events-archive"
+                className={`grid transition-[grid-template-rows] ease-out motion-reduce:transition-none ${archiveOpen ? "grid-rows-[1fr] duration-300" : "grid-rows-[0fr] duration-300 delay-150"}`}
+              >
+                <div
+                  className={`min-h-0 overflow-hidden transition-[visibility] motion-reduce:transition-none ${archiveOpen ? "visible duration-0" : "invisible duration-300 delay-150"}`}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-3 pb-2">
+                    {archivedEvents.map((event, index) => (
+                      <article
+                        key={`${event.title}-${event.date}`}
+                        style={{
+                          transitionDelay: archiveOpen
+                            ? `${index * 90}ms`
+                            : "0ms",
+                        }}
+                        className={`bg-[#F5F5F5] rounded-lg p-4 flex flex-col sm:flex-row gap-4 transition-[opacity,transform] ease-out motion-reduce:transition-none ${archiveOpen ? "opacity-100 translate-y-0 duration-700" : "opacity-0 -translate-y-3 duration-150"}`}
+                      >
+                        <EventPhoto
+                          event={event}
+                          className="w-full sm:w-40 h-40 sm:h-28 shrink-0"
+                        />
+                        <div>
+                          <h4 className="text-lg font-semibold">
+                            {event.title}
+                          </h4>
+                          <p className="font-inter text-sm text-[#EF4036] font-medium mt-1">
+                            {event.date}
+                          </p>
+                          <p className="mt-2 font-inter text-sm text-black/70 leading-relaxed">
+                            {event.description}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           )}
