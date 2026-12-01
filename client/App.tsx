@@ -14,7 +14,9 @@ const queryClient = new QueryClient();
 
 // Support both top-of-page navigation and in-page hash links from the navbar.
 function ScrollToHash() {
-  const { pathname, hash } = useLocation();
+  // `key` changes on every navigation, so clicking a nav link for the section
+  // already in the address bar still scrolls back to it.
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (!hash) {
@@ -27,7 +29,7 @@ function ScrollToHash() {
         .getElementById(hash.replace("#", ""))
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }

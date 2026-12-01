@@ -1,5 +1,7 @@
+import 'dotenv/config';
 import express from 'express';
 import { handleContact } from './routes/contact';
+import { handleNewsletter } from './routes/newsletter';
 
 export function createServer() {
   const app = express();
@@ -15,6 +17,9 @@ export function createServer() {
 
   // Contact form endpoint
   app.post('/api/contact', handleContact);
+
+  // The Periodical newsletter signup endpoint
+  app.post('/api/newsletter', handleNewsletter);
 
   return app;
 }

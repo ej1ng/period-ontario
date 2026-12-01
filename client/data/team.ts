@@ -11,8 +11,16 @@ export type OfficerGroup = {
 
 export const boardOfDirectors: TeamMember[] = [
   { role: "Board of Directors", name: "Alice Zou" },
-  { role: "Board of Directors", name: "Aria Hwang" },
-  { role: "Board of Directors", name: "Roy Cheng" },
+  {
+    role: "Board of Directors",
+    name: "Aria Hwang",
+    imageSrc: "/team/aria-hwang.jpg",
+  },
+  {
+    role: "Board of Directors",
+    name: "Roy Cheng",
+    imageSrc: "/team/roy-cheng.jpg",
+  },
 ];
 
 export const leadership: TeamMember[] = [
@@ -54,7 +62,11 @@ export const departmentHeads: TeamMember[] = [
     name: "Megan Cui",
     imageSrc: "/team/megan-cui.jpg",
   },
-  { role: "People & Culture Exec", name: "Nivedha Thivaharan" },
+  {
+    role: "People & Culture Exec",
+    name: "Nivedha Thivaharan",
+    imageSrc: "/team/nivedha-thivaharan.jpg",
+  },
 ];
 
 export const officers: OfficerGroup[] = [

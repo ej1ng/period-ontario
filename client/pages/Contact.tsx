@@ -43,7 +43,7 @@ export default function Contact() {
     <main className="w-full">
       <PageHeader
         title="CONTACT US"
-        subtitle="Want to volunteer, partner with us, book a PERIOD talk, or donate products? We'd love to hear from you."
+        subtitle="Want to volunteer, partner with us, book a PERIOD. talk, or donate products? We'd love to hear from you."
       />
 
       <section className="max-w-2xl mx-auto px-6 md:px-10 py-14 md:py-20">

@@ -9,3 +9,13 @@ export interface ContactResponse {
   success: boolean;
   message: string;
 }
+
+// The Periodical newsletter signup
+export interface NewsletterRequest {
+  email: string;
+}
+
+export interface NewsletterResponse {
+  success: boolean;
+  message: string;
+}
