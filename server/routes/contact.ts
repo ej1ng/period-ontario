@@ -1,6 +1,6 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 import { z } from 'zod';
-import { ContactResponse } from '@shared/api';
+import type { ContactResponse } from '@shared/api';
 
 const contactSchema = z.object({
   name: z.string().trim().min(1).max(100),
