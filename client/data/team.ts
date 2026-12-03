@@ -159,7 +159,11 @@ export const officers: OfficerGroup[] = [
         name: "Claire Zhang",
         imageSrc: "/team/claire-zhang.jpg",
       },
-      { role: "Website Developer", name: "Emily Jing" },
+      {
+        role: "Website Developer",
+        name: "Emily Jing",
+        imageSrc: "/team/emily-jing.jpg",
+      },
     ],
   },
   {
