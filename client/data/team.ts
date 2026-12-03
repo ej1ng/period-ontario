@@ -10,7 +10,11 @@ export type OfficerGroup = {
 };
 
 export const boardOfDirectors: TeamMember[] = [
-  { role: "Board of Directors", name: "Alice Zou" },
+  {
+    role: "Board of Directors",
+    name: "Alice Zou",
+    imageSrc: "/team/alice-zou.jpg",
+  },
   {
     role: "Board of Directors",
     name: "Aria Hwang",
@@ -155,7 +159,11 @@ export const officers: OfficerGroup[] = [
         name: "Claire Zhang",
         imageSrc: "/team/claire-zhang.jpg",
       },
-      { role: "Website Developer", name: "Emily Jing" },
+      {
+        role: "Website Developer",
+        name: "Emily Jing",
+        imageSrc: "/team/emily-jing.jpg",
+      },
     ],
   },
   {
