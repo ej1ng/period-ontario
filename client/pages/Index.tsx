@@ -771,6 +771,7 @@ export default function Index() {
               </h3>
               <TeamCarousel
                 members={officers.flatMap((group) => group.members)}
+                startWith="Emily Jing"
               />
             </div>
           </div>
