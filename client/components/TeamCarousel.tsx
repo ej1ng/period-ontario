@@ -13,19 +13,41 @@ const layouts = {
 
 // An endless row of profiles that scrolls on its own, pauses on hover and
 // can be stepped with arrow buttons. The row fades out toward both edges;
-// titles show on hover.
+// titles show on hover. `startWith` names the person shown in the centre at
+// first; the row only starts moving once it scrolls into view, so that person
+// is still in the centre when the reader reaches it.
 export default function TeamCarousel({
   members,
   size = "sm",
+  startWith,
 }: {
   members: TeamMember[];
   size?: keyof typeof layouts;
+  startWith?: string;
 }) {
   const { spacing, item, height } = layouts[size];
-  const [offset, setOffset] = useState(0);
-  const offsetRef = useRef(0);
+  const startIndex = Math.max(
+    0,
+    members.findIndex((member) => member.name === startWith),
+  );
+  const [offset, setOffset] = useState(-startIndex * spacing);
+  const offsetRef = useRef(-startIndex * spacing);
   const velocityRef = useRef(0);
   const hoverRef = useRef(false);
+  const visibleRef = useRef(false);
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll only while the row is on screen.
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => (visibleRef.current = entry.isIntersecting),
+      { threshold: 0.5 },
+    );
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -40,7 +62,7 @@ export default function TeamCarousel({
       if (Math.abs(velocityRef.current) > 0.05) {
         offsetRef.current += velocityRef.current;
         velocityRef.current *= FRICTION;
-      } else if (!reduceMotion && !hoverRef.current) {
+      } else if (!reduceMotion && !hoverRef.current && visibleRef.current) {
         offsetRef.current -= AUTO_SPEED * dt;
       }
       setOffset(offsetRef.current);
@@ -60,6 +82,7 @@ export default function TeamCarousel({
   return (
     <div className="relative max-w-[1016px] mx-auto">
       <div
+        ref={rowRef}
         className={`relative ${height} overflow-hidden`}
         style={{ maskImage: FADE, WebkitMaskImage: FADE }}
         onPointerEnter={() => (hoverRef.current = true)}
