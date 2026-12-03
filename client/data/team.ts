@@ -75,6 +75,21 @@ export const departmentHeads: TeamMember[] = [
 
 export const officers: OfficerGroup[] = [
   {
+    department: "Website Development",
+    members: [
+      {
+        role: "Website Developer",
+        name: "Emily Jing",
+        imageSrc: "/team/emily-jing.jpg",
+      },
+      {
+        role: "Website Developer",
+        name: "Claire Zhang",
+        imageSrc: "/team/claire-zhang.jpg",
+      },
+    ],
+  },
+  {
     department: "Advocacy",
     members: [
       {
@@ -149,21 +164,6 @@ export const officers: OfficerGroup[] = [
         imageSrc: "/team/raya-mardani.jpg",
       },
       { role: "Video Producer", name: "Hilary Tse" },
-    ],
-  },
-  {
-    department: "Website Development",
-    members: [
-      {
-        role: "Website Developer",
-        name: "Claire Zhang",
-        imageSrc: "/team/claire-zhang.jpg",
-      },
-      {
-        role: "Website Developer",
-        name: "Emily Jing",
-        imageSrc: "/team/emily-jing.jpg",
-      },
     ],
   },
   {

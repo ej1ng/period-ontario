@@ -13,25 +13,19 @@ const layouts = {
 
 // An endless row of profiles that scrolls on its own, pauses on hover and
 // can be stepped with arrow buttons. The row fades out toward both edges;
-// titles show on hover. `startWith` names the person shown in the centre at
-// first; the row only starts moving once it scrolls into view, so that person
-// is still in the centre when the reader reaches it.
+// titles show on hover. The first person in the list starts in the centre;
+// the row only starts moving once it scrolls into view, so they are still in
+// the centre when the reader reaches it.
 export default function TeamCarousel({
   members,
   size = "sm",
-  startWith,
 }: {
   members: TeamMember[];
   size?: keyof typeof layouts;
-  startWith?: string;
 }) {
   const { spacing, item, height } = layouts[size];
-  const startIndex = Math.max(
-    0,
-    members.findIndex((member) => member.name === startWith),
-  );
-  const [offset, setOffset] = useState(-startIndex * spacing);
-  const offsetRef = useRef(-startIndex * spacing);
+  const [offset, setOffset] = useState(0);
+  const offsetRef = useRef(0);
   const velocityRef = useRef(0);
   const hoverRef = useRef(false);
   const visibleRef = useRef(false);
