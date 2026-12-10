@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import { handleContact } from './routes/contact';
-import { handleNewsletter } from './routes/newsletter';
+import { handleNewsletter, handleNewsletterConfirm } from './routes/newsletter';
 
 export function createServer() {
   const app = express();
@@ -20,6 +20,9 @@ export function createServer() {
 
   // The Periodical newsletter signup endpoint
   app.post('/api/newsletter', handleNewsletter);
+
+  // The link in the confirmation email
+  app.get('/api/newsletter-confirm', handleNewsletterConfirm);
 
   return app;
 }

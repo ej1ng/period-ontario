@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -248,8 +248,25 @@ const sectionHeadingClass =
 export default function Index() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<
-    "idle" | "sending" | "success" | "error"
+    "idle" | "sending" | "success" | "error" | "confirmed" | "expired"
   >("idle");
+
+  // Coming back from the link in the confirmation email: show how it went, then tidy the address bar.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const outcome = params.get("newsletter");
+    if (!outcome) return;
+    setNewsletterStatus(
+      outcome === "confirmed" ? "confirmed" : outcome === "expired" ? "expired" : "error",
+    );
+    params.delete("newsletter");
+    const query = params.toString();
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`,
+    );
+  }, []);
   const [contactForm, setContactForm] = useState<ContactRequest>({
     name: "",
     email: "",
@@ -713,7 +730,17 @@ export default function Index() {
             >
               {newsletterStatus === "success" && (
                 <p className="text-green-700">
-                  Thanks for signing up for The Periodical!
+                  Almost there! Check your inbox (or spam) to confirm.
+                </p>
+              )}
+              {newsletterStatus === "confirmed" && (
+                <p className="text-green-700">
+                  You're confirmed. Welcome to The Periodical!
+                </p>
+              )}
+              {newsletterStatus === "expired" && (
+                <p className="text-red-700">
+                  That link has expired. Sign up again for a new one.
                 </p>
               )}
               {newsletterStatus === "error" && (
@@ -771,7 +798,6 @@ export default function Index() {
               </h3>
               <TeamCarousel
                 members={officers.flatMap((group) => group.members)}
-                startWith="Emily Jing"
               />
             </div>
           </div>
