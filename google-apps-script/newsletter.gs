@@ -48,7 +48,8 @@ function subscribe(email, confirmUrl) {
 
   if (row) {
     var status = sheet.getRange(row, STATUS).getValue();
-    if (status === 'confirmed') return { ok: true };
+    // Already on the list: no email needed, and the site tells them so.
+    if (status === 'confirmed') return { ok: true, already: true };
     var sent = sheet.getRange(row, SENT).getValue();
     // Don't let the form be used to flood someone's inbox.
     if (sent instanceof Date && now - sent < RESEND_AFTER_MS) return { ok: true };

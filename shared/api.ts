@@ -18,4 +18,6 @@ export interface NewsletterRequest {
 export interface NewsletterResponse {
   success: boolean;
   message: string;
+  /** True when the email had already confirmed, so no new confirmation email was sent. */
+  alreadySubscribed?: boolean;
 }

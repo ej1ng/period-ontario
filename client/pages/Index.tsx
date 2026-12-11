@@ -248,7 +248,13 @@ const sectionHeadingClass =
 export default function Index() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<
-    "idle" | "sending" | "success" | "error" | "confirmed" | "expired"
+    | "idle"
+    | "sending"
+    | "success"
+    | "already"
+    | "error"
+    | "confirmed"
+    | "expired"
   >("idle");
 
   // Coming back from the link in the confirmation email: show how it went, then tidy the address bar.
@@ -295,7 +301,7 @@ export default function Index() {
 
       if (res.ok && data.success) {
         setNewsletterEmail("");
-        setNewsletterStatus("success");
+        setNewsletterStatus(data.alreadySubscribed ? "already" : "success");
       } else {
         setNewsletterStatus("error");
       }
@@ -731,6 +737,11 @@ export default function Index() {
               {newsletterStatus === "success" && (
                 <p className="text-green-700">
                   Almost there! Check your inbox (or spam) to confirm.
+                </p>
+              )}
+              {newsletterStatus === "already" && (
+                <p className="text-green-700">
+                  You're already signed up for The Periodical!
                 </p>
               )}
               {newsletterStatus === "confirmed" && (

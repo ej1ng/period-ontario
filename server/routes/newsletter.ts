@@ -34,7 +34,7 @@ async function callSheet(body: Record<string, string>) {
   if (!sheetRes.ok) throw new Error(`Sheet responded with status ${sheetRes.status}`);
   const text = await sheetRes.text();
   try {
-    return JSON.parse(text) as { ok?: boolean; error?: string };
+    return JSON.parse(text) as { ok?: boolean; error?: string; already?: boolean };
   } catch {
     // Apps Script answers with an HTML error page when the script itself fails; keep its message for the logs.
     const message = text
@@ -67,8 +67,16 @@ export const handleNewsletter: RequestHandler = async (req, res) => {
     });
     if (!result.ok) throw new Error(`Sheet said: ${result.error ?? 'unknown error'}`);
 
-    // The same reply whether or not the address was already on the list, so the form
-    // can't be used to find out who subscribes.
+    // Someone already on the list gets no email, so say so instead of leaving them waiting for one.
+    if (result.already) {
+      res.json({
+        success: true,
+        message: "You're already signed up for The Periodical!",
+        alreadySubscribed: true,
+      } as NewsletterResponse);
+      return;
+    }
+
     res.json({
       success: true,
       message: 'Almost there! Check your inbox to confirm your email.',
